@@ -90,7 +90,7 @@ La validation des formulaires est dans `js/formulaire.js` et les fonctions test�
 
 ### Workflows n8n
 
-Les exports JSON sont dans `automatisations/`. Aucune clé n'y figure : les accès GitHub, Notion, Gemini et SMTP passent par les identifiants (credentials) de n8n.
+Les exports JSON (`github.json`, `netlify.json`, `compte-rendu.json`) sont joints au mail de rendu : le dossier `automatisations/` est exclu du dépôt par le `.gitignore`. Aucune clé n'y figure : les accès GitHub, Notion, Gemini et SMTP passent par les identifiants (credentials) de n8n.
 
 - **GitHub** : un push sur `develop` ou `feature/...` ouvre une PR (`feature/...` → `develop`, `develop` → `main`), sauf si une PR est déjà ouverte pour cette branche.
 - **Netlify** : à la fin d'un déploiement de `develop` ou `feature/...`, le workflow cherche la PR ouverte de la branche. Sans PR, il s'arrête sans erreur. Sinon, il ajoute une ligne dans la table Notion « Pull request » (titre, aperçu Netlify, branche, lien PR).
