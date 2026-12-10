@@ -77,6 +77,8 @@ Une modification passe toujours par une branche, puis une pull request vers `dev
 
 - Site : <https://esgi-formadev-fabio.netlify.app>
 - Dépôt : <https://github.com/fabiosoru/esgi-formadev>
+- Notion, table des PR : [Pull request](https://app.notion.com/p/42ffc1d6c2888019a297d2539e32421f)
+- Notion, comptes rendus : [Comptes rendus PR](https://app.notion.com/p/432fc1d6c28880d78b00f804705da3d4)
 
 Pages ajoutées : panier, contact et connexion, chacune sur sa branche `feature/...` puis fusionnée dans `develop`.
 
