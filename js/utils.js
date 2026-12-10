@@ -29,6 +29,17 @@
   const calculerTotal = (ids, catalogue) =>
     formationsDuPanier(ids, catalogue).reduce((total, f) => total + f.prix, 0);
 
-  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, formationsDuPanier, calculerTotal };
+  // Formulaire de contact : renvoie un message par champ invalide (objet vide si tout est correct).
+  function validerContact({ nom = "", email = "", message = "" } = {}) {
+    const erreurs = {};
+    if (String(nom).trim().length < 2) erreurs.nom = "Indiquez votre nom (2 caractères minimum).";
+    if (!emailValide(email)) erreurs.email = "Indiquez une adresse e-mail valide, par exemple prenom@domaine.fr.";
+    const longueur = String(message).trim().length;
+    if (longueur < 10) erreurs.message = "Votre message doit contenir au moins 10 caractères.";
+    else if (longueur > 1000) erreurs.message = "Votre message ne doit pas dépasser 1 000 caractères.";
+    return erreurs;
+  }
+
+  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, formationsDuPanier, calculerTotal, validerContact };
   if (typeof module !== "undefined") module.exports = root.Utils;
 })(typeof window !== "undefined" ? window : globalThis);

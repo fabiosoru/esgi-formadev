@@ -207,3 +207,16 @@ p{margin:0 0 1rem}
 .summary .btn{margin-top:.75rem}
 .summary__total dd{font:400 1.75rem var(--font-title)}
 @media (min-width:960px){.cart{grid-template-columns:minmax(0,1fr) 360px}.summary{position:sticky;top:96px}}
+
+/* Formulaires (contact, connexion) */
+.form-page{display:grid;gap:2.5rem;padding-bottom:var(--space-section)}
+@media (min-width:960px){.form-page{grid-template-columns:1fr 480px;align-items:start}}
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-card);padding:clamp(1.25rem,1rem + 1.5vw,2rem)}
+.form-hint{color:var(--grey);font-size:.9rem}
+.field{display:grid;gap:.4rem;margin-bottom:1rem}
+.field label{font-weight:600}
+.textarea{height:auto;min-height:150px;padding-block:.9rem;border-radius:var(--radius-card);resize:vertical;font-family:var(--font-body)}
+.field__error{min-height:1.25rem;margin:0;color:var(--primary-deep);font-size:.85rem;font-weight:600}
+.input[aria-invalid="true"]{border-width:2px}
+.form-card .btn{margin-top:.5rem}
+.form-card .form-msg.is-ok{color:var(--ink)}
