@@ -40,6 +40,15 @@
     return erreurs;
   }
 
-  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, formationsDuPanier, calculerTotal, validerContact };
+  // Formulaire de connexion : e-mail valide et mot de passe d'au moins 8 caractères.
+  function validerConnexion({ email = "", motDePasse = "" } = {}) {
+    const erreurs = {};
+    if (!emailValide(email)) erreurs.email = "Indiquez une adresse e-mail valide, par exemple prenom@domaine.fr.";
+    if (String(motDePasse).length === 0) erreurs.motDePasse = "Indiquez votre mot de passe.";
+    else if (String(motDePasse).length < 8) erreurs.motDePasse = "Le mot de passe contient au moins 8 caractères.";
+    return erreurs;
+  }
+
+  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, formationsDuPanier, calculerTotal, validerContact, validerConnexion };
   if (typeof module !== "undefined") module.exports = root.Utils;
 })(typeof window !== "undefined" ? window : globalThis);
