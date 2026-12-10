@@ -22,6 +22,13 @@
 
   const emailValide = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email).trim());
 
-  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide };
+  // Panier : retrouve les formations à partir de leurs identifiants (les inconnus sont ignorés).
+  const formationsDuPanier = (ids, catalogue) =>
+    ids.map((id) => catalogue.find((f) => f.id === id)).filter(Boolean);
+
+  const calculerTotal = (ids, catalogue) =>
+    formationsDuPanier(ids, catalogue).reduce((total, f) => total + f.prix, 0);
+
+  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, formationsDuPanier, calculerTotal };
   if (typeof module !== "undefined") module.exports = root.Utils;
 })(typeof window !== "undefined" ? window : globalThis);
