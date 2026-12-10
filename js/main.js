@@ -29,6 +29,14 @@
     document.querySelectorAll("[data-cart-count]").forEach((el) => (el.textContent = n));
   }
 
+  function retirerDuPanier(id) {
+    ecrirePanier(lirePanier().filter((x) => x !== id));
+    majCompteur();
+  }
+
+  // Accès au panier pour les pages qui l'affichent (panier.html).
+  window.Panier = { lire: lirePanier, retirer: retirerDuPanier, notifier };
+
   function ajouterAuPanier(id) {
     const formation = window.CATALOGUE.FORMATIONS.find((f) => f.id === id);
     if (!formation) return;

@@ -183,3 +183,45 @@ p{margin:0 0 1rem}
 }
 @media (min-width:900px){#grille{grid-template-columns:repeat(3,1fr)}}
 .product__intro .cover{font-size:clamp(3rem,8vw,6rem)}
+
+/* Titre des pages secondaires (panier, contact, connexion) */
+.page-title{color:var(--primary);margin-bottom:1.5rem}
+
+/* Panier */
+.cart{display:grid;gap:2rem;padding-bottom:var(--space-section)}
+.cart__list{display:grid;gap:1rem;list-style:none;margin:0;padding:0}
+.cart-item{display:grid;grid-template-columns:72px 1fr;gap:.5rem 1rem;align-items:center;padding:10px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-card)}
+.cart-item__cover{aspect-ratio:1;font-size:1.25rem}
+.cart-item__body h3{margin:0 0 .25rem}
+.cart-item__body a{text-decoration:none}
+.cart-item__body a:hover{color:var(--primary-deep)}
+.cart-item__body p{margin:0;color:var(--grey);font-size:.9rem}
+.cart-item .price{grid-column:2}
+.cart-item .btn{grid-column:2;justify-self:start}
+@media (min-width:600px){
+  .cart-item{grid-template-columns:96px 1fr auto auto}
+  .cart-item .price,.cart-item .btn{grid-column:auto;justify-self:end}
+}
+.summary{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-card);padding:1.5rem;align-self:start}
+.summary small{display:block;margin-top:.5rem;color:var(--grey)}
+.summary .btn{margin-top:.75rem}
+.summary__total dd{font:400 1.75rem var(--font-title)}
+@media (min-width:960px){.cart{grid-template-columns:minmax(0,1fr) 360px}.summary{position:sticky;top:96px}}
+
+/* Formulaires (contact, connexion) */
+.form-page{display:grid;gap:2.5rem;padding-bottom:var(--space-section)}
+@media (min-width:960px){.form-page{grid-template-columns:1fr 480px;align-items:start}}
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-card);padding:clamp(1.25rem,1rem + 1.5vw,2rem)}
+.form-hint{color:var(--grey);font-size:.9rem}
+.field{display:grid;gap:.4rem;margin-bottom:1rem}
+.field label{font-weight:600}
+.textarea{height:auto;min-height:150px;padding-block:.9rem;border-radius:var(--radius-card);resize:vertical;font-family:var(--font-body)}
+.field__error{min-height:1.25rem;margin:0;color:var(--primary-deep);font-size:.85rem;font-weight:600}
+.input[aria-invalid="true"]{border-width:2px}
+.form-card .btn{margin-top:.5rem}
+.form-card .form-msg.is-ok{color:var(--ink)}
+
+/* Connexion : champ mot de passe avec bouton Afficher */
+.password{position:relative}
+.password .input{padding-right:7rem}
+.password .btn{position:absolute;right:4px;top:50%;translate:0 -50%;min-height:35px}
