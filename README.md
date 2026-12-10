@@ -51,7 +51,7 @@ Une mise en production consomme des crédits du plan gratuit, contrairement aux 
 
 Les liens portant l'attribut `data-todo` affichent un message tant que la page n'existe pas. Après création de la page, remplacer `href="#" data-todo="x.html"` par `href="x.html"`.
 
-`panier.html`, `contact.html`, `connexion.html`, `a-propos.html`, `faq.html`, `mentions-legales.html`, `cgv.html`, `accessibilite.html`
+`a-propos.html`, `faq.html`, `mentions-legales.html`, `cgv.html`, `accessibilite.html`
 
 Le panier est déjà enregistré dans `localStorage`, sous la clé `formadev-panier` (liste d'identifiants de formations).
 
