@@ -220,3 +220,8 @@ p{margin:0 0 1rem}
 .input[aria-invalid="true"]{border-width:2px}
 .form-card .btn{margin-top:.5rem}
 .form-card .form-msg.is-ok{color:var(--ink)}
+
+/* Connexion : champ mot de passe avec bouton Afficher */
+.password{position:relative}
+.password .input{padding-right:7rem}
+.password .btn{position:absolute;right:4px;top:50%;translate:0 -50%;min-height:35px}
