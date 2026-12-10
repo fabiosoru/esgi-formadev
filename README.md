@@ -75,26 +75,16 @@ Une modification passe toujours par une branche, puis une pull request vers `dev
 
 ## Rendu Séance 4
 
-- Site Netlify : <https://esgi-formadev-fabio.netlify.app>
-- Dépôt GitHub : <https://github.com/fabiosoru/esgi-formadev>
+- Site : <https://esgi-formadev-fabio.netlify.app>
+- Dépôt : <https://github.com/fabiosoru/esgi-formadev>
 
-### Pages ajoutées
+Pages ajoutées : panier, contact et connexion, chacune sur sa branche `feature/...` puis fusionnée dans `develop`.
 
-| Page | Fichiers | Branche |
-| --- | --- | --- |
-| Panier | `panier.html`, `js/panier.js` | `feature/panier` |
-| Contact | `contact.html`, `js/contact.js` | `feature/contact` |
-| Connexion | `connexion.html`, `js/connexion.js` | `feature/connexion` |
+Workflows n8n (fichiers JSON joints au mail, sans clé ni token) :
 
-La validation des formulaires est dans `js/formulaire.js` et les fonctions testées dans `js/utils.js` (`npm test`).
-
-### Workflows n8n
-
-Les exports JSON (`github.json`, `netlify.json`, `compte-rendu.json`) sont joints au mail de rendu : le dossier `automatisations/` est exclu du dépôt par le `.gitignore`. Aucune clé n'y figure : les accès GitHub, Notion, Gemini et SMTP passent par les identifiants (credentials) de n8n.
-
-- **GitHub** : un push sur `develop` ou `feature/...` ouvre une PR (`feature/...` → `develop`, `develop` → `main`), sauf si une PR est déjà ouverte pour cette branche.
-- **Netlify** : à la fin d'un déploiement de `develop` ou `feature/...`, le workflow cherche la PR ouverte de la branche. Sans PR, il s'arrête sans erreur. Sinon, il ajoute une ligne dans la table Notion « Pull request » (titre, aperçu Netlify, branche, lien PR).
-- **Compte rendu** : chaque jour à 18 h, un agent lit la table Notion et prépare les PR du jour, les branches concernées, les aperçus à vérifier et les points d'attention. Le workflow crée une page Notion datée et envoie le compte rendu par mail.
+- **GitHub** : un push sur `develop` ou `feature/...` ouvre une PR.
+- **Netlify** : un déploiement terminé ajoute la PR ouverte de la branche dans la table Notion « Pull request ».
+- **Compte rendu** : chaque jour à 18 h, un agent résume la table dans une page Notion et l'envoie par mail.
 
 ## Crédits
 
