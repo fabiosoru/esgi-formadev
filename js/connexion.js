@@ -9,6 +9,15 @@
     bascule.textContent = visible ? "Afficher" : "Masquer";
   });
 
+  // Avertit quand la touche Verr. Maj est active pendant la saisie du mot de passe.
+  const majuscules = document.querySelector("#motDePasse-majuscules");
+  const verifierMajuscules = (e) => {
+    majuscules.hidden = !(e.getModifierState && e.getModifierState("CapsLock"));
+  };
+  motDePasse.addEventListener("keydown", verifierMajuscules);
+  motDePasse.addEventListener("keyup", verifierMajuscules);
+  motDePasse.addEventListener("blur", () => (majuscules.hidden = true));
+
   window.Formulaire.brancher(
     document.querySelector("#connexion"),
     window.Utils.validerConnexion,
