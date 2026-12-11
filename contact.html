@@ -60,7 +60,8 @@
         </div>
         <div class="field">
           <label for="message">Message</label>
-          <textarea class="input textarea" id="message" name="message" rows="6" maxlength="1000" required aria-describedby="message-erreur"></textarea>
+          <textarea class="input textarea" id="message" name="message" rows="6" maxlength="1000" required aria-describedby="message-compteur message-erreur"></textarea>
+          <small class="form-hint" id="message-compteur">0 / 1 000 caractères</small>
           <p class="field__error" id="message-erreur"></p>
         </div>
         <button class="btn btn--lg btn--block" type="submit">Envoyer le message</button>
