@@ -34,8 +34,13 @@
     majCompteur();
   }
 
+  function viderPanier() {
+    ecrirePanier([]);
+    majCompteur();
+  }
+
   // Accès au panier pour les pages qui l'affichent (panier.html).
-  window.Panier = { lire: lirePanier, retirer: retirerDuPanier, notifier };
+  window.Panier = { lire: lirePanier, retirer: retirerDuPanier, vider: viderPanier, notifier };
 
   function ajouterAuPanier(id) {
     const formation = window.CATALOGUE.FORMATIONS.find((f) => f.id === id);
