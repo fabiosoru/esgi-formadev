@@ -2,7 +2,7 @@
 (function () {
   const { FORMATIONS } = window.CATALOGUE;
   const { formaterPrix, formaterDuree, formationsDuPanier, calculerTotal } = window.Utils;
-  const { lire, retirer, notifier } = window.Panier;
+  const { lire, retirer, vider, notifier } = window.Panier;
   const $ = (s) => document.querySelector(s);
   const echapper = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -38,6 +38,14 @@
     // Garde le focus dans la page après la suppression de la ligne.
     const suivant = document.querySelector("[data-remove]") || document.querySelector("#panier-vide .btn");
     if (suivant) suivant.focus();
+  });
+
+  $("#vider").addEventListener("click", () => {
+    if (!window.confirm("Retirer toutes les formations du panier ?")) return;
+    vider();
+    afficher();
+    notifier("Le panier a été vidé.");
+    $("#panier-vide .btn").focus();
   });
 
   $("#commander").addEventListener("click", () =>

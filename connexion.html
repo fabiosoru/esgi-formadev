@@ -52,10 +52,11 @@
         <div class="field">
           <label for="motDePasse">Mot de passe</label>
           <div class="password">
-            <input class="input" id="motDePasse" name="motDePasse" type="password" autocomplete="current-password" required aria-describedby="motDePasse-aide motDePasse-erreur">
+            <input class="input" id="motDePasse" name="motDePasse" type="password" autocomplete="current-password" required aria-describedby="motDePasse-aide motDePasse-majuscules motDePasse-erreur">
             <button class="btn btn--plain btn--sm" type="button" id="afficher-mdp" aria-pressed="false" aria-controls="motDePasse">Afficher</button>
           </div>
           <small class="form-hint" id="motDePasse-aide">8 caractères minimum.</small>
+          <p class="field__error" id="motDePasse-majuscules" role="status" hidden>Verr. Maj est activé.</p>
           <p class="field__error" id="motDePasse-erreur"></p>
         </div>
         <button class="btn btn--lg btn--block" type="submit">Se connecter</button>
